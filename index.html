@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20242a">
+  <title>Shelfspace — your movies, games & albums</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="site-wrap">
+    <header class="topbar">
+      <a href="#top" class="brand"><span class="brand-icon" aria-hidden="true">✳</span> shelfspace<span class="brand-period">.</span></a>
+      <span class="top-note">A place for all your favorites</span>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker">YOUR PERSONAL COLLECTION</p>
+          <h1>Keep the good<br><em>stuff close.</em></h1>
+          <p>Movies you loved. Games you finished. Albums you keep coming back to. Give them all a home.</p>
+          <a class="hero-button" href="#add-item">Add to your shelf <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-card art-movie"><span>FILM</span><b>01</b><i>✦</i></div>
+          <div class="art-card art-game"><span>PLAY</span><b>02</b><i>◈</i></div>
+          <div class="art-card art-album"><span>LISTEN</span><b>03</b><i>♫</i></div>
+        </div>
+      </section>
+
+      <p id="message" class="message" role="status" hidden></p>
+
+      <section class="stats" aria-label="Collection summary">
+        <div><span>Total collected</span><strong id="stat-total">0</strong></div>
+        <div><span>On your list</span><strong id="stat-planned">0</strong></div>
+        <div><span>In progress</span><strong id="stat-progress">0</strong></div>
+        <div><span>Finished</span><strong id="stat-finished">0</strong></div>
+      </section>
+
+      <div class="section-layout">
+        <section class="collection" aria-labelledby="collection-title">
+          <div class="section-title-row">
+            <div><p class="kicker dark-kicker">THE GOOD STUFF</p><h2 id="collection-title">Your shelf <span id="result-count">(0)</span></h2></div>
+            <button id="export-button" type="button" class="text-button">Export backup ↗</button>
+          </div>
+          <div class="toolbar">
+            <label class="search-wrap"><span class="sr-only">Search collection</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search titles, creators, notes…"></label>
+            <label><span class="sr-only">Filter by type</span><select id="kind-filter"><option value="All">All types</option><option>Movie</option><option>Game</option><option>Album</option></select></label>
+            <label><span class="sr-only">Filter by status</span><select id="status-filter"><option value="All">All statuses</option><option>Planned</option><option>In progress</option><option>Finished</option></select></label>
+            <label><span class="sr-only">Sort collection</span><select id="sort"><option value="newest">Newest first</option><option value="title">Title A–Z</option><option value="rating">Top rated</option></select></label>
+          </div>
+          <div id="items" class="item-grid" aria-live="polite"></div>
+          <div id="empty" class="empty-state"><span aria-hidden="true">✳</span><h3>Your shelf starts here</h3><p>Add your first movie, game, or album using the form.</p></div>
+        </section>
+
+        <aside id="add-item" class="editor" aria-labelledby="editor-title">
+          <p class="kicker dark-kicker">MAKE IT YOURS</p>
+          <h2 id="editor-title">Add something new</h2>
+          <p class="editor-intro">Your collection is saved in this browser on this device.</p>
+          <form id="item-form">
+            <label>Title <span class="required">*</span><input name="title" maxlength="100" placeholder="What is it called?" required></label>
+            <div class="two-fields">
+              <label>Type <span class="required">*</span><select name="kind" required><option>Movie</option><option>Game</option><option>Album</option></select></label>
+              <label>Status <span class="required">*</span><select name="status" required><option>Planned</option><option>In progress</option><option>Finished</option></select></label>
+            </div>
+            <label>Creator <span class="optional">optional</span><input name="creator" maxlength="100" placeholder="Director, studio, or artist"></label>
+            <div class="two-fields">
+              <label>Year <span class="optional">optional</span><input name="year" inputmode="numeric" pattern="[0-9]{4}" placeholder="2026"></label>
+              <label>Rating <span class="optional">optional</span><select name="rating"><option value="0">Not rated</option><option value="1">★ 1</option><option value="2">★★ 2</option><option value="3">★★★ 3</option><option value="4">★★★★ 4</option><option value="5">★★★★★ 5</option></select></label>
+            </div>
+            <label>Notes <span class="optional">optional</span><textarea name="notes" maxlength="500" rows="3" placeholder="What did you think?"></textarea></label>
+            <div class="form-actions"><button id="save-button" type="submit" class="save-button">Add to shelf <span aria-hidden="true">→</span></button><button id="cancel-button" class="cancel-button" type="button" hidden>Cancel edit</button></div>
+          </form>
+          <div class="import-area"><span>Have a backup?</span><label for="import-file">Import JSON</label><input id="import-file" type="file" accept="application/json,.json" hidden></div>
+        </aside>
+      </div>
+    </main>
+    <footer><span>shelfspace.</span><span>Keep what you love. Remember why.</span></footer>
+  </div>
+</body>
+</html>
