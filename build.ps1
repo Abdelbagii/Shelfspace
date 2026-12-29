@@ -26,4 +26,8 @@ if ($check.ExitCode -ne 0) { throw "Executable self-test failed with exit code $
 Compress-Archive -LiteralPath @($exePath, (Join-Path $PSScriptRoot 'WINDOWS-README.txt')) `
     -DestinationPath (Join-Path $PSScriptRoot 'release\Shelfspace-Windows.zip') -Force
 
-Write-Host 'Built release\Shelfspace.exe and release\Shelfspace-Windows.zip'
+New-Item -ItemType Directory -Path (Join-Path $PSScriptRoot 'downloads') -Force | Out-Null
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'release\Shelfspace-Windows.zip') `
+    -Destination (Join-Path $PSScriptRoot 'downloads\Shelfspace-Windows.zip') -Force
+
+Write-Host 'Built release\Shelfspace.exe and downloads\Shelfspace-Windows.zip'

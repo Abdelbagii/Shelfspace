@@ -16,7 +16,7 @@ Open <http://127.0.0.1:8000> in your browser. Press `Ctrl+C` to stop the server.
 
 Double-click `release/Shelfspace.exe` to open the launcher. It opens Shelfspace in your default browser. Keep the small launcher window open while using the app; close it to stop Shelfspace. The `.exe` includes the app and Python runtime, so people using it do not need to install Python or Node.js.
 
-To share it, send `release/Shelfspace-Windows.zip`, which includes the `.exe` and a short start guide.
+To share it, send [the Windows ZIP](downloads/Shelfspace-Windows.zip), which includes the `.exe` and a short start guide.
 
 The launcher uses <http://127.0.0.1:8765>. Browser storage is tied to that address and to your browser. If you previously used the development server on port 8000, export a backup there and import it into the `.exe` version to move your items.
 
